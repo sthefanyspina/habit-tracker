@@ -1,699 +1,1102 @@
-<style>
+
+/* =========================================
+   VARIÁVEIS
+========================================= */
+
 :root {
-  --bg:#f7f5f0;
-  --card:#ffffff;
-  --text:#33352f;
-  --muted:#888a80;
-  --green:#82977b;
-  --green-light:#e8eee4;
-  --green-dark:#60765b;
-  --border:#e9e7df;
-  --pink:#e9c7c5;
-  --shadow:0 5px 22px rgba(50,55,40,.055);
-  --radius:17px;
+  --background: #f7f5f0;
+  --card: #fffefa;
+  --green: #718b6b;
+  --green-dark: #526d50;
+  --green-light: #e8eee4;
+  --pink: #d6a5ad;
+  --pink-light: #f7ebed;
+  --gold: #d2ad78;
+  --blue: #76a9c8;
+  --text: #484b43;
+  --muted: #92948a;
+  --border: #e9e7df;
+  --danger: #c77d7d;
+  --shadow: 0 5px 20px rgba(80, 90, 70, 0.055);
 }
 
-* { box-sizing:border-box; }
+/* =========================================
+   RESET
+========================================= */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
 
 body {
-  margin:0;
-  padding:25px 16px;
-  background:var(--bg);
-  color:var(--text);
-  font-family:Arial,sans-serif;
-  line-height:1.5;
+  background: var(--background);
+  color: var(--text);
+  font-family: "Segoe UI", Arial, sans-serif;
+  font-size: 14px;
+  line-height: 1.6;
+  padding: 35px 18px;
 }
 
-button,input { font:inherit; }
-button { cursor:pointer; }
+button,
+input {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+button:hover {
+  transform: translateY(-2px);
+}
+
+button:active {
+  transform: scale(0.98);
+}
+
+/* =========================================
+   CONTAINER
+========================================= */
 
 .container {
-  width:100%;
-  max-width:1000px;
-  margin:auto;
+  width: 100%;
+  max-width: 1050px;
+  margin: 0 auto;
 }
 
-/* CABEÇALHO */
+/* =========================================
+   CABEÇALHO
+========================================= */
 
 .main-header {
-  text-align:center;
-  margin:10px 0 30px;
+  text-align: center;
+  margin-bottom: 35px;
+  padding: 20px 15px 30px;
 }
 
 .brand-logo {
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  gap:13px;
-  margin-bottom:15px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 13px;
+  margin-bottom: 18px;
 }
 
 .logo-symbol {
-  width:59px;
-  height:59px;
-  border-radius:20px;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  background:var(--green-light);
-  border:1px solid #dce6d6;
-  box-shadow:var(--shadow);
+  width: 55px;
+  height: 55px;
+  border-radius: 50%;
+  background: var(--green-light);
+  color: var(--green);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 32px;
 }
 
-.logo-symbol span {
-  font-size:35px;
-  color:var(--green);
+.brand-name {
+  text-align: left;
 }
-
-.brand-name { text-align:left; }
 
 .brand-name h1 {
-  font-family:Georgia,serif;
-  font-weight:normal;
-  font-size:34px;
-  line-height:1.1;
-  margin:0;
-  color:var(--green-dark);
+  font-family: Georgia, serif;
+  font-size: 31px;
+  font-weight: 500;
+  color: var(--green-dark);
+  line-height: 1.2;
 }
 
-.brand-name > span {
-  display:block;
-  font-size:9px;
-  letter-spacing:3px;
-  color:var(--muted);
-  margin-top:6px;
+.brand-name span {
+  font-size: 9px;
+  letter-spacing: 3px;
+  color: var(--muted);
 }
 
 .header-message {
-  color:var(--muted);
-  font-family:Georgia,serif;
-  font-style:italic;
-  font-size:15px;
-  margin:0;
+  max-width: 570px;
+  margin: 0 auto;
+  font-family: Georgia, serif;
+  font-size: 14px;
+  font-style: italic;
+  color: #858579;
+  line-height: 1.8;
 }
 
-/* DATA */
+/* =========================================
+   SELETOR DE DATA
+========================================= */
 
 .date-box {
-  background:var(--green-light);
-  padding:16px 19px;
-  border-radius:14px;
-  margin-bottom:19px;
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  flex-wrap:wrap;
-  gap:12px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  padding: 17px 21px;
+  margin-bottom: 20px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  box-shadow: var(--shadow);
+}
+
+.date-box strong {
+  font-family: Georgia, serif;
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--green-dark);
 }
 
 .date-box input {
-  border:1px solid var(--border);
-  padding:10px;
-  border-radius:9px;
-  background:white;
-  color:var(--text);
+  border: 1px solid var(--border);
+  background: #faf9f5;
+  padding: 9px 12px;
+  border-radius: 8px;
+  color: var(--text);
+  outline: none;
 }
 
-/* CARTÕES */
+/* =========================================
+   CARDS PRINCIPAIS
+========================================= */
 
 .card {
-  background:var(--card);
-  border:1px solid var(--border);
-  border-radius:var(--radius);
-  padding:22px;
-  margin-bottom:18px;
-  box-shadow:var(--shadow);
-  min-width:0;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 17px;
+  padding: 25px;
+  margin-bottom: 20px;
+  box-shadow: var(--shadow);
 }
 
 .card h2 {
-  font-family:Georgia,serif;
-  font-size:23px;
-  font-weight:normal;
-  margin:0 0 15px;
+  font-family: Georgia, serif;
+  font-size: 21px;
+  font-weight: 500;
+  color: var(--green-dark);
+  margin-bottom: 21px;
 }
 
 .card h3 {
-  font-size:14px;
-  margin:0 0 9px;
+  font-family: Georgia, serif;
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--green-dark);
+  margin: 8px 0;
 }
 
 .description {
-  color:var(--muted);
-  font-size:13px;
-  margin:-5px 0 16px;
+  color: var(--muted);
+  font-size: 12px;
+  margin-bottom: 16px;
 }
 
-/* GRADES */
-
-.grid-three {
-  display:grid;
-  grid-template-columns:repeat(3,minmax(0,1fr));
-  gap:20px;
-}
-
-.grid-two {
-  display:grid;
-  grid-template-columns:repeat(2,minmax(0,1fr));
-  gap:30px;
-}
-
-.mini-card {
-  min-width:0;
-  padding:15px 12px;
-  border:1px solid var(--border);
-  background:#fff;
-  border-radius:13px;
-  transition:.2s ease;
-}
-
-.mini-card:hover {
-  border-color:#bdcdb6;
-  transform:translateY(-2px);
-}
-
-.mini-card h3 {
-  font-size:13px;
-  line-height:1.4;
-}
-
-.mini-card small {
-  color:var(--muted);
-  font-size:11px;
-}
-
-/* HÁBITOS */
-
-.habit-card {
-  display:flex;
-  flex-direction:column;
-  justify-content:space-between;
-  gap:12px;
-  min-height:105px;
-}
-
-.habit-card label {
-  display:flex;
-  align-items:flex-start;
-  gap:12px;
-  font-size:14px;
-  cursor:pointer;
-  font-weight:600;
-}
-
-input[type="checkbox"] {
-  accent-color:var(--green);
-  width:24px;
-  height:18px;
-  cursor:pointer;
-  flex-shrink:0;
-}
-
-.habit-card small { color:var(--muted); }
-
-/* PROGRESSO */
+/* =========================================
+   VISÃO GERAL
+========================================= */
 
 .total {
-  font-family:Georgia,serif;
-  font-size:37px;
-  color:var(--green);
+  text-align: center;
+  font-family: Georgia, serif;
+  font-size: 48px;
+  color: var(--green-dark);
+  margin: 5px 0 15px;
 }
 
 .progress-bg {
-  width:100%;
-  height:9px;
-  background:#eeeee9;
-  border-radius:20px;
-  overflow:hidden;
-  margin:12px 0;
+  width: 100%;
+  height: 9px;
+  border-radius: 20px;
+  background: #eeeee8;
+  overflow: hidden;
 }
 
 .progress {
-  height:100%;
-  background:var(--green);
-  width:0%;
-  transition:width .3s ease;
-  border-radius:20px;
+  width: 0;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    #91aa85,
+    #6f906d
+  );
+  border-radius: 20px;
+  transition: width 0.4s ease;
 }
 
 .progress-info {
-  font-size:12px;
-  color:var(--muted);
-  display:flex;
-  justify-content:space-between;
-  gap:8px;
-  flex-wrap:wrap;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-top: 9px;
+  color: var(--muted);
+  font-size: 11px;
 }
 
-/* ESTUDOS */
+/* =========================================
+   GRID
+========================================= */
 
-.study-card {
-  display:flex;
-  flex-direction:column;
-  gap:12px;
+.grid-three {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 13px;
 }
 
-.study-card .time-row {
-  display:flex;
-  flex-direction:column;
-  gap:7px;
+.grid-two {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 15px;
 }
 
-.time-row input {
-  width:100%;
-  min-width:0;
-  padding:9px;
-  border:1px solid var(--border);
-  border-radius:8px;
+/* =========================================
+   MINI CARDS
+========================================= */
+
+.mini-card {
+  background: #faf9f5;
+  border: 1px solid var(--border);
+  border-radius: 13px;
+  padding: 16px;
+  min-width: 0;
+  transition: all 0.25s ease;
 }
 
-.time-row button,
-.secondary-button {
-  padding:9px 12px;
-  border:none;
-  border-radius:8px;
-  background:var(--green-light);
-  color:var(--text);
-  font-size:12px;
+.mini-card:hover {
+  border-color: #cbd7c5;
+  box-shadow: 0 4px 13px rgba(80, 90, 70, 0.06);
 }
 
-.time-row button:hover,
-.secondary-button:hover {
-  background:#dce6d6;
+.mini-card small {
+  color: var(--muted);
+  font-size: 10px;
 }
 
-.primary-button {
-  border:none;
-  background:var(--green);
-  color:white;
-  padding:12px 17px;
-  border-radius:10px;
-  font-size:13px;
+/* =========================================
+   HÁBITOS DIÁRIOS
+========================================= */
+
+.habit-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 13px;
+  min-height: 85px;
 }
 
-.primary-button:hover { background:var(--green-dark); }
-
-.danger-button {
-  border:1px solid var(--border);
-  background:white;
-  color:var(--muted);
-  padding:9px 13px;
-  border-radius:8px;
-  font-size:12px;
+.habit-card label {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  font-size: 12px;
+  color: var(--text);
+  cursor: pointer;
 }
 
-/* META DE ESTUDOS */
-
-.study-goal {
-  background:var(--green-light);
-  padding:17px;
-  border-radius:13px;
-  margin-bottom:16px;
+.habit-card input[type="checkbox"] {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+  accent-color: var(--green);
+  cursor: pointer;
 }
 
-.study-goal strong {
-  font-family:Georgia,serif;
-  font-size:27px;
-  color:var(--green-dark);
+.habit-card small {
+  color: var(--green);
+  font-size: 10px;
 }
 
-.study-goal p {
-  color:var(--muted);
-  font-size:12px;
-  margin:3px 0;
-}
-
-/* LEITURA E PODCASTS */
-
-.activity-card { min-width:0; }
-
-.activity-icon {
-  font-size:25px;
-  margin-bottom:8px;
-}
-
-/* CURRÍCULOS */
-
-.resume-counter {
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  flex-wrap:wrap;
-  gap:15px;
-}
-
-.counter {
-  font-family:Georgia,serif;
-  font-size:35px;
-  color:var(--green);
-}
-
-/* ÁGUA - CARD INDEPENDENTE */
+/* =========================================
+   ÁGUA
+========================================= */
 
 .water-card {
-  display:flex;
-  flex-direction:column;
-  gap:13px;
+  background: #f2f7f9;
+  border: 1px solid #e1edf1;
+  border-radius: 14px;
+  padding: 20px;
 }
 
 .water-total {
-  font-family:Georgia,serif;
-  font-size:28px;
-  color:var(--green-dark);
+  font-family: Georgia, serif;
+  font-size: 26px;
+  color: #5689a7;
+  margin-bottom: 17px;
+  text-align: center;
+}
+
+.water-card .progress-bg {
+  background: #dce9ef;
+}
+
+.water-card .progress {
+  background: linear-gradient(
+    90deg,
+    #9ac9dc,
+    #609bb9
+  );
 }
 
 .water-input-row {
-  display:flex;
-  gap:10px;
+  display: flex;
+  gap: 10px;
+  margin-top: 19px;
 }
 
 .water-input-row input {
-  width:100%;
-  min-width:0;
-  padding:10px;
-  border:1px solid var(--border);
-  border-radius:8px;
+  flex: 1;
+  min-width: 0;
+  padding: 11px;
+  border: 1px solid #d8e5eb;
+  border-radius: 9px;
+  background: white;
+  outline: none;
 }
 
 .water-input-row button {
-  border:none;
-  border-radius:8px;
-  background:var(--green-light);
-  padding:10px 15px;
-  color:var(--text);
-  font-size:12px;
-  white-space:nowrap;
+  background: #6d9eb8;
+  color: white;
+  border: none;
+  border-radius: 9px;
+  padding: 10px 16px;
+  font-size: 12px;
 }
 
 .water-input-row button:hover {
-  background:#dce6d6;
+  background: #5689a7;
 }
 
 .water-message {
-  color:var(--green-dark);
-  font-size:12px;
+  display: block;
+  color: #658da2;
+  margin-top: 13px;
+  font-size: 11px;
 }
 
-/* CONQUISTAS */
+/* =========================================
+   ESTUDOS
+========================================= */
 
-.reward-stats {
-  background:var(--green-light);
-  padding:18px;
-  border-radius:13px;
-  margin-bottom:18px;
+.study-goal {
+  background: #f5f7f1;
+  border: 1px solid #e5ebdf;
+  border-radius: 13px;
+  padding: 18px;
+  margin-bottom: 18px;
 }
 
-.reward-stats strong {
-  font-family:Georgia,serif;
-  font-size:29px;
-  color:var(--green);
+.study-goal > span {
+  font-size: 12px;
+  color: var(--muted);
 }
 
-.rewards-grid {
-  display:grid;
-  grid-template-columns:repeat(3,minmax(0,1fr));
-  gap:11px;
+.study-goal > strong {
+  display: inline-block;
+  font-family: Georgia, serif;
+  font-size: 27px;
+  color: var(--green-dark);
+  margin-top: 5px;
 }
 
-.reward {
-  border:1px solid var(--border);
-  border-radius:13px;
-  padding:14px 7px;
-  text-align:center;
-  background:white;
-  opacity:.48;
-  min-width:0;
+.study-goal p {
+  font-size: 12px;
+  color: var(--muted);
+  margin: 7px 0 13px;
 }
 
-.reward.unlocked {
-  opacity:1;
-  background:#f3f6ef;
-  border-color:var(--green);
+.study-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 15px;
 }
 
-.reward-icon {
-  font-size:27px;
-  margin-bottom:7px;
+.study-card h3 {
+  margin: 4px 0;
 }
 
-.reward strong {
-  display:block;
-  font-size:12px;
+/* =========================================
+   CAMPOS DE TEMPO
+========================================= */
+
+.time-row {
+  display: flex;
+  gap: 7px;
+  margin-top: 10px;
 }
 
-.reward small {
-  color:var(--muted);
-  font-size:10px;
+.time-row input {
+  width: 65px;
+  min-width: 0;
+  padding: 8px;
+  border: 1px solid var(--border);
+  background: white;
+  border-radius: 8px;
+  outline: none;
 }
 
-/* CALENDÁRIO */
+.time-row input:focus,
+.water-input-row input:focus,
+.date-box input:focus {
+  border-color: var(--green);
+  box-shadow: 0 0 0 3px rgba(113, 139, 107, 0.10);
+}
+
+.time-row button {
+  flex: 1;
+  background: var(--green-light);
+  color: var(--green-dark);
+  border: none;
+  border-radius: 8px;
+  padding: 8px 10px;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.time-row button:hover {
+  background: #dce7d6;
+}
+
+
+/* =========================================
+   LEITURA E PODCASTS
+========================================= */
+
+.activity-card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.activity-icon {
+  font-size: 27px;
+}
+
+.activity-card .progress {
+  background: linear-gradient(
+    90deg,
+    #d8b7a2,
+    #bd917a
+  );
+}
+
+/* =========================================
+   CURRÍCULOS
+========================================= */
+
+.resume-counter {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  margin: 20px 0;
+}
+
+.counter {
+  font-family: Georgia, serif;
+  font-size: 30px;
+  color: var(--green-dark);
+}
+
+.resume-counter small {
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.primary-button {
+  background: var(--green);
+  color: white;
+  border: none;
+  padding: 12px 17px;
+  border-radius: 9px;
+  font-size: 12px;
+}
+
+.primary-button:hover {
+  background: var(--green-dark);
+}
+
+.danger-button {
+  margin-top: 17px;
+  background: var(--pink-light);
+  color: #ad727c;
+  border: 1px solid #efdadd;
+  padding: 9px 13px;
+  border-radius: 8px;
+  font-size: 11px;
+}
+
+.danger-button:hover {
+  background: #f1dfe2;
+}
+
+/* =========================================
+   RESUMO MENSAL
+========================================= */
+
+#monthlySummary .mini-card {
+  min-height: 140px;
+}
+
+#monthlySummary .mini-card h3 {
+  font-size: 14px;
+}
+
+#monthlySummary .mini-card small {
+  display: block;
+  margin-top: 5px;
+}
+
+/* =========================================
+   CALENDÁRIO
+========================================= */
 
 .calendar-header {
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  gap:10px;
-  margin-bottom:16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 18px;
 }
 
 .calendar-header button {
-  border:none;
-  background:var(--green-light);
-  width:38px;
-  height:38px;
-  border-radius:9px;
-  font-size:21px;
-  color:var(--text);
+  width: 35px;
+  height: 35px;
+  border: 1px solid var(--border);
+  background: #faf9f5;
+  color: var(--green-dark);
+  border-radius: 9px;
+  font-size: 23px;
+  line-height: 1;
+}
+
+.calendar-header button:hover {
+  background: var(--green-light);
 }
 
 .calendar-title {
-  font-family:Georgia,serif;
-  font-size:19px;
-  text-transform:capitalize;
-  text-align:center;
+  font-family: Georgia, serif;
+  font-size: 18px;
+  color: var(--green-dark);
+  text-transform: capitalize;
 }
 
 .calendar-grid {
-  display:grid;
-  grid-template-columns:repeat(7,minmax(0,1fr));
-  gap:5px;
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 7px;
 }
 
 .calendar-weekday {
-  text-align:center;
-  font-size:11px;
-  color:var(--muted);
-  padding:7px 0;
+  text-align: center;
+  color: var(--muted);
+  font-size: 10px;
+  font-weight: 600;
+  padding: 8px 0;
 }
 
 .calendar-day {
-  min-width:0;
-  min-height:72px;
-  border:1px solid var(--border);
-  border-radius:9px;
-  padding:6px 2px;
-  background:white;
-  color:var(--text);
-  text-align:center;
+  min-width: 0;
+  min-height: 66px;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  background: #faf9f5;
+  color: var(--text);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  padding: 8px 3px;
+  gap: 7px;
 }
 
-.calendar-day:hover { background:var(--green-light); }
-
-.calendar-day.selected {
-  border:2px solid var(--green);
-  background:var(--green-light);
-}
-
-.calendar-day.today .day-number {
-  color:var(--green);
-  font-weight:bold;
+.calendar-day:hover {
+  border-color: var(--green);
+  background: var(--green-light);
 }
 
 .calendar-day.empty {
-  border:none;
-  background:transparent;
+  background: transparent;
+  border: none;
+  pointer-events: none;
+}
+
+.calendar-day.selected {
+  background: #e8eee4;
+  border: 2px solid var(--green);
+}
+
+.calendar-day.today {
+  box-shadow: inset 0 0 0 1px var(--pink);
 }
 
 .day-number {
-  display:block;
-  font-size:12px;
-  margin-bottom:5px;
+  font-size: 12px;
+  font-weight: 600;
 }
 
 .day-dots {
-  display:flex;
-  justify-content:center;
-  flex-wrap:wrap;
-  gap:3px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 3px;
+  flex-wrap: wrap;
 }
 
 .day-dot {
-  width:7px;
-  height:7px;
-  border-radius:50%;
-  flex-shrink:0;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
 }
 
-/* LEGENDA */
+/* =========================================
+   LEGENDA DO CALENDÁRIO
+========================================= */
 
 .calendar-legend {
-  display:grid;
-  grid-template-columns:repeat(3,minmax(0,1fr));
-  gap:9px;
-  margin-top:18px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 13px;
+  margin-top: 19px;
 }
 
 .legend-item {
-  display:flex;
-  align-items:center;
-  gap:7px;
-  font-size:11px;
-  color:var(--muted);
-  padding:10px;
-  background:#fafaf7;
-  border-radius:9px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--muted);
+  font-size: 10px;
 }
 
 .legend-color {
-  width:10px;
-  height:10px;
-  border-radius:50%;
-  flex-shrink:0;
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  flex-shrink: 0;
 }
 
-/* RODAPÉ */
+/* =========================================
+   DETALHES DO DIA
+========================================= */
+
+#selectedDayDetails {
+  background: #faf9f5;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 17px;
+}
+
+#selectedDayDetails h3 {
+  font-family: Georgia, serif;
+  font-size: 17px;
+  color: var(--green-dark);
+  margin-bottom: 12px;
+}
+
+#selectedDayDetails .study-goal {
+  margin-bottom: 0;
+}
+
+/* =========================================
+   CONQUISTAS
+========================================= */
+
+.reward-stats {
+  background: linear-gradient(
+    135deg,
+    #f8f1e8,
+    #f8eeed
+  );
+  border: 1px solid #eee3d8;
+  border-radius: 13px;
+  padding: 20px;
+  text-align: center;
+  margin-bottom: 22px;
+}
+
+.reward-stats > span {
+  color: var(--muted);
+}
+
+.reward-stats strong {
+  display: inline-block;
+  font-family: Georgia, serif;
+  font-size: 36px;
+  color: var(--green-dark);
+  margin: 7px 0;
+}
+
+.reward-stats p {
+  color: #a18d83;
+}
+
+.rewards-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  margin-top: 16px;
+}
+
+.reward {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 6px;
+  background: #f3f2ed;
+  border: 1px solid #e9e7df;
+  border-radius: 12px;
+  padding: 15px 8px;
+  opacity: 0.55;
+  filter: grayscale(1);
+  transition: all 0.25s ease;
+}
+
+.reward.unlocked {
+  opacity: 1;
+  filter: none;
+  background: #f4f7ef;
+  border-color: #dce6d5;
+}
+
+.reward-icon {
+  font-size: 27px;
+  margin-bottom: 3px;
+}
+
+.reward strong {
+  font-size: 11px;
+  color: var(--green-dark);
+}
+
+.reward small {
+  font-size: 9px;
+  color: var(--muted);
+}
+
+.reward.unlocked small {
+  color: var(--green);
+}
+
+/* =========================================
+   RODAPÉ
+========================================= */
 
 .site-footer {
-  position:relative;
-  overflow:hidden;
-  margin-top:35px;
-  padding:35px 25px 22px;
-  border-radius:20px;
-  background:#e8eee4;
-  border:1px solid #dce6d6;
-  text-align:center;
-  color:var(--muted);
-}
-
-.footer-brand {
-  font-family:Georgia,serif;
-  color:var(--green-dark);
-  font-size:25px;
+  text-align: center;
+  padding: 40px 25px 25px;
+  margin-top: 35px;
+  background: #eef0e8;
+  border: 1px solid #e3e7dd;
+  border-radius: 18px;
+  color: #7c8576;
 }
 
 .footer-flower {
-  font-size:28px;
-  margin-bottom:8px;
+  font-size: 34px;
+  color: var(--green);
+  margin-bottom: 5px;
 }
 
-.footer-divider {
-  width:55px;
-  height:2px;
-  background:#b7c7ae;
-  margin:18px auto;
+.footer-brand {
+  font-family: Georgia, serif;
+  font-size: 25px;
+  color: var(--green-dark);
+  margin-bottom: 12px;
 }
 
 .footer-message {
-  font-family:Georgia,serif;
-  font-style:italic;
-  font-size:15px;
-  color:var(--text);
+  max-width: 500px;
+  margin: 0 auto;
+  font-family: Georgia, serif;
+  font-style: italic;
+  font-size: 13px;
+  line-height: 1.8;
+  color: #888c80;
+}
+
+.footer-divider {
+  width: 65px;
+  height: 1px;
+  background: #cbd3c2;
+  margin: 24px auto;
 }
 
 .footer-columns {
-  display:grid;
-  grid-template-columns:repeat(3,1fr);
-  gap:12px;
-  margin:22px 0;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 15px;
+  margin-bottom: 25px;
 }
 
 .footer-item {
-  padding:13px 5px;
-  border-radius:11px;
-  background:rgba(255,255,255,.55);
-  font-size:11px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  font-size: 11px;
 }
 
 .footer-item strong {
-  display:block;
-  color:var(--green-dark);
-  margin-bottom:4px;
+  font-size: 10px;
+  letter-spacing: 1px;
+  color: var(--green-dark);
+}
+
+.site-footer > p:not(.footer-message) {
+  font-family: Georgia, serif;
+  font-size: 13px;
+  margin: 15px 0;
 }
 
 .footer-bottom {
-  border-top:1px solid #d5dfcf;
-  padding-top:15px;
-  font-size:11px;
+  font-size: 9px;
+  letter-spacing: 3px;
+  line-height: 2;
+  color: #999e91;
+  margin-top: 22px;
 }
 
-/* RESPONSIVIDADE */
+.footer-bottom span {
+  letter-spacing: 1px;
+}
 
-@media(max-width:600px) {
-  body { padding:16px 10px; }
+/* =========================================
+   RESPONSIVIDADE — TABLETS
+========================================= */
 
-  .card {
-    padding:16px;
-    border-radius:14px;
+@media (max-width: 768px) {
+
+  body {
+    padding: 22px 13px;
   }
 
-  .card h2 { font-size:20px; }
+  .container {
+    max-width: 100%;
+  }
 
-  .grid-three,
-  .rewards-grid,
-  .calendar-legend {
-    grid-template-columns:repeat(3,minmax(0,1fr));
-    gap:8px;
+  .card {
+    padding: 20px;
+  }
+
+  .grid-three {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .rewards-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .calendar-grid {
+    gap: 5px;
+  }
+
+  .calendar-day {
+    min-height: 57px;
+  }
+
+}
+
+/* =========================================
+   RESPONSIVIDADE — CELULARES
+========================================= */
+
+@media (max-width: 480px) {
+
+  body {
+    padding: 14px 9px;
+    font-size: 13px;
+  }
+
+  .main-header {
+    padding: 15px 5px 20px;
+    margin-bottom: 20px;
+  }
+
+  .brand-name h1 {
+    font-size: 25px;
+  }
+
+  .brand-name span {
+    font-size: 8px;
+    letter-spacing: 2px;
+  }
+
+  .logo-symbol {
+    width: 47px;
+    height: 47px;
+    font-size: 27px;
+  }
+
+  .header-message {
+    font-size: 12px;
+  }
+
+  .card {
+    padding: 16px;
+    border-radius: 14px;
+    margin-bottom: 14px;
+  }
+
+  .card h2 {
+    font-size: 18px;
+    margin-bottom: 17px;
+  }
+
+  .date-box {
+    padding: 13px;
+    gap: 8px;
+  }
+
+  .date-box strong {
+    font-size: 13px;
+  }
+
+  .date-box input {
+    max-width: 145px;
+    font-size: 11px;
+  }
+
+  .grid-three {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 9px;
   }
 
   .grid-two {
-    grid-template-columns:repeat(2,minmax(0,1fr));
-    gap:9px;
+    grid-template-columns: 1fr;
+    gap: 11px;
   }
 
-  .mini-card { padding:11px 8px; }
-
-  .habit-card { min-height:100px; }
-
-  .habit-card label { font-size:11px; }
-
-  .calendar-day { min-height:55px; }
-
-  .calendar-grid { gap:3px; }
-
-  .day-dot {
-    width:5px;
-    height:5px;
+  .mini-card {
+    padding: 12px;
   }
 
-  .legend-item {
-    font-size:9px;
-    padding:7px 4px;
+  .habit-card {
+    min-height: 80px;
   }
 
-  .resume-counter { align-items:flex-start; }
+  .habit-card label {
+    font-size: 11px;
+  }
 
-  .resume-counter .primary-button { width:100%; }
+  .total {
+    font-size: 40px;
+  }
 
-  .footer-columns { gap:6px; }
-
-  .footer-item { font-size:10px; }
+  .water-total {
+    font-size: 21px;
+  }
 
   .water-input-row {
-    flex-wrap:wrap;
+    flex-direction: column;
   }
 
   .water-input-row button {
-    width:100%;
+    width: 100%;
+    padding: 12px;
   }
+
+  .time-row input {
+    width: 60px;
+  }
+
+  .time-row button {
+    font-size: 10px;
+    padding: 8px 5px;
+  }
+
+  .resume-counter {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .primary-button {
+    width: 100%;
+  }
+
+  .calendar-grid {
+    gap: 3px;
+  }
+
+  .calendar-day {
+    min-height: 48px;
+    padding: 6px 1px;
+    gap: 5px;
+    border-radius: 6px;
+  }
+
+  .calendar-weekday {
+    font-size: 8px;
+  }
+
+  .day-number {
+    font-size: 10px;
+  }
+
+  .day-dot {
+    width: 5px;
+    height: 5px;
+  }
+
+  .calendar-title {
+    font-size: 15px;
+  }
+
+  .calendar-legend {
+    gap: 9px;
+  }
+
+  .legend-item {
+    font-size: 9px;
+  }
+
+  .rewards-grid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 7px;
+  }
+
+  .reward {
+    padding: 11px 5px;
+  }
+
+  .reward-icon {
+    font-size: 23px;
+  }
+
+  .reward strong {
+    font-size: 10px;
+  }
+
+  .footer-columns {
+    grid-template-columns: 1fr;
+    gap: 15px;
+  }
+
+  .site-footer {
+    padding: 30px 17px 20px;
+  }
+
 }
 
-@media(max-width:360px) {
-  .brand-name h1 { font-size:28px; }
+/* =========================================
+   ACABAMENTO
+========================================= */
 
-  .mini-card { padding:9px 6px; }
-
-  .calendar-weekday { font-size:9px; }
-
-  .day-number { font-size:10px; }
+input {
+  accent-color: var(--green);
 }
-</style>
+
+::selection {
+  background: #dce7d6;
+  color: var(--green-dark);
+}
+
+:focus-visible {
+  outline: 2px solid var(--green);
+  outline-offset: 3px;
+}
