@@ -181,6 +181,8 @@ function renderDaily() {
   renderOverview();
 }
 
+/* MARCAR E DESMARCAR HÁBITOS */
+
 function toggleHabit(id,checked) {
   const day = getDay();
 
@@ -224,6 +226,8 @@ function renderWater() {
         " mL para alcançar sua meta.";
 }
 
+/* ADICIONAR ÁGUA */
+
 function addWater() {
   const input = document.getElementById("waterInput");
   const value = Number(input.value);
@@ -259,9 +263,11 @@ function renderOverview() {
     return !!day.checks["habit" + index];
   }).length;
 
+  // Água conta como atividade independente.
   const waterCompleted =
     day.water >= WATER_GOAL ? 1 : 0;
 
+  // Estudos: cada área conta como uma atividade.
   const studyCompleted = languages.filter(lang => {
     return (day.times[lang.id] || 0) > 0;
   }).length;
@@ -429,9 +435,10 @@ function addLanguageTime(id) {
   renderAll();
 }
 
-/* =====================================
-   LEITURA E PODCASTS
-===================================== */
+
+// =====================================
+// LEITURA E PODCASTS
+// =====================================
 
 function addTime(id) {
   if (!["reading","podcast"].includes(id)) return;
@@ -481,9 +488,9 @@ function renderActivities() {
   });
 }
 
-/* =====================================
-   CURRÍCULOS
-===================================== */
+// =====================================
+// CURRÍCULOS
+// =====================================
 
 function addResume() {
   const day = getDay();
@@ -525,18 +532,18 @@ function renderResumes() {
       : "Faltam " + (RESUME_GOAL - count) + " currículos.";
 }
 
-/* =====================================
-   RESUMO SEMANAL
-===================================== */
+// =====================================
+// RESUMO SEMANAL
+// =====================================
 
 function renderSummary() {
   renderActivities();
 }
 
 
-/* =====================================
-   RESUMO MENSAL
-===================================== */
+// =====================================
+// RESUMO MENSAL
+// =====================================
 
 function getMonthDates() {
   const date = new Date(getDate() + "T12:00:00");
@@ -680,9 +687,9 @@ function renderMonthlySummary() {
     `).join("");
 }
 
-/* =====================================
-   CALENDÁRIO
-===================================== */
+// =====================================
+// CALENDÁRIO
+// =====================================
 
 let calendarMonth = new Date(getDate() + "T12:00:00");
 
@@ -747,7 +754,7 @@ const calendarHabits = [
   }
 ];
 
-/* ATIVIDADES CONCLUÍDAS EM UMA DATA */
+// ATIVIDADES CONCLUÍDAS EM UMA DATA
 
 function getCompletedHabits(date) {
   const day = data[date];
@@ -756,18 +763,22 @@ function getCompletedHabits(date) {
 
   return calendarHabits.filter(habit => {
 
+    // Água: somente quando atingir 2 litros.
     if (habit.id === "water") {
       return (day.water || 0) >= WATER_GOAL;
     }
 
+    // Hábitos comuns.
     if (habit.id.startsWith("habit")) {
       return !!day.checks?.[habit.id];
     }
 
+    // Currículos.
     if (habit.id === "resumes") {
       return (day.resumes || 0) > 0;
     }
 
+    // Estudos, leitura e podcasts.
     return (day.times?.[habit.id] || 0) > 0;
   });
 }
@@ -786,7 +797,7 @@ function getCompletedCategories(date) {
   });
 }
 
-/* NAVEGAÇÃO DOS MESES */
+// NAVEGAÇÃO DOS MESES
 
 function changeMonth(amount) {
   calendarMonth = new Date(
@@ -799,7 +810,7 @@ function changeMonth(amount) {
   renderCalendar();
 }
 
-/* RENDERIZAÇÃO DO CALENDÁRIO */
+// RENDERIZAÇÃO DO CALENDÁRIO
 
 function renderCalendar() {
   const year = calendarMonth.getFullYear();
@@ -876,7 +887,7 @@ function renderCalendar() {
     `;
   }
 
-  /* LEGENDA */
+  // LEGENDA
 
   document.getElementById("calendarLegend").innerHTML =
     calendarCategories.map(category => `
@@ -906,7 +917,8 @@ function renderCalendar() {
   renderSelectedDay();
 }
 
-/* SELECIONAR UM DIA */
+
+// SELECIONAR UM DIA
 
 function selectCalendarDay(date) {
   selectedDate.value = date;
@@ -916,7 +928,7 @@ function selectCalendarDay(date) {
   renderAll();
 }
 
-/* DETALHES DO DIA SELECIONADO */
+// DETALHES DO DIA SELECIONADO
 
 function renderSelectedDay() {
   const date = getDate();
@@ -1032,9 +1044,9 @@ function renderSelectedDay() {
   document.getElementById("selectedDayDetails").innerHTML = html;
 }
 
-/* =====================================
-   CONQUISTAS POR DIAS
-===================================== */
+// =====================================
+// CONQUISTAS POR DIAS
+// =====================================
 
 const rewards = [
   {days:1,name:"Primeiro dia",icon:"🌱"},
@@ -1067,7 +1079,7 @@ const rewards = [
   {days:3650,name:"10 anos",icon:"🏆"}
 ];
 
-/* MARCOS DE 5 EM 5 ANOS */
+// MARCOS DE 5 EM 5 ANOS
 
 for (let year = 15;year <= 20;year += 5) {
   rewards.push({
@@ -1077,9 +1089,9 @@ for (let year = 15;year <= 20;year += 5) {
   });
 }
 
-/* =====================================
-   MAIOR SEQUÊNCIA HISTÓRICA
-===================================== */
+// =====================================
+// MAIOR SEQUÊNCIA HISTÓRICA
+// =====================================
 
 function getBestStreak() {
   const dates = Object.keys(data)
@@ -1110,9 +1122,9 @@ function getBestStreak() {
   return best;
 }
 
-/* =====================================
-   RENDERIZAR CONQUISTAS
-===================================== */
+// =====================================
+// RENDERIZAR CONQUISTAS
+// =====================================
 
 function renderRewards() {
   const best = getBestStreak();
@@ -1160,9 +1172,9 @@ function renderRewards() {
     }).join("");
 }
 
-/* =====================================
-   ATUALIZAÇÃO GERAL
-===================================== */
+// =====================================
+// ATUALIZAÇÃO GERAL
+// =====================================
 
 function renderAll() {
   renderDaily();
@@ -1176,9 +1188,9 @@ function renderAll() {
   renderRewards();
 }
 
-/* =====================================
-   ALTERAÇÃO DA DATA
-===================================== */
+// =====================================
+// ALTERAÇÃO DA DATA
+// =====================================
 
 selectedDate.addEventListener("change",() => {
   if (!selectedDate.value) return;
@@ -1190,16 +1202,16 @@ selectedDate.addEventListener("change",() => {
   renderAll();
 });
 
-/* =====================================
-   RODAPÉ AUTOMÁTICO
-===================================== */
+// =====================================
+// RODAPÉ AUTOMÁTICO
+// =====================================
 
 document.getElementById("footerYear").textContent =
   "Habit Tracker © " + new Date().getFullYear() +
   " • Feito por Sthefany Spina";
 
-/* =====================================
-   INICIALIZAÇÃO
-===================================== */
+// =====================================
+// INICIALIZAÇÃO
+// =====================================
 
 renderAll();
