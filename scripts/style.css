@@ -148,7 +148,7 @@ button:active {
 
 .date-box strong {
   font-family: Georgia, serif;
-  font-size: 16px;
+  font-size: 20px;
   font-weight: 500;
   color: var(--green-dark);
 }
