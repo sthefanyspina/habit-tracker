@@ -5,13 +5,12 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#f7f5f0">
-
 <title>Habit Tracker | Meu Rastreador de Hábitos</title>
 
 <link rel="stylesheet" href="style.css">
-
 </head>
 <body>
+
 
 <div class="container">
 
@@ -60,7 +59,7 @@
   <div class="grid-three" id="dailyHabits"></div>
 </div>
 
-<!-- BEBER ÁGUA -->
+<!-- BEBER ÁGUA - CARD INDEPENDENTE -->
 
 <div class="card">
   <h2>💧 Beber Água</h2>
@@ -139,7 +138,8 @@
       <small>Meta semanal: 2h30</small>
 
       <div class="time-row">
-        <input type="number" id="readingTime" min="1" step="1">
+        <input type="number" id="readingTime"
+          min="1" step="1">
 
         <button onclick="addTime('reading')">
           + Adicionar
@@ -162,7 +162,8 @@
       <small>Meta semanal: 2h30</small>
 
       <div class="time-row">
-        <input type="number" id="podcastTime" min="1" step="1">
+        <input type="number" id="podcastTime"
+          min="1" step="1">
 
         <button onclick="addTime('podcast')">
           + Adicionar
@@ -243,11 +244,13 @@
   </p>
 
   <div class="calendar-header">
-    <button onclick="changeMonth(-1)" aria-label="Mês anterior">‹</button>
+    <button onclick="changeMonth(-1)"
+      aria-label="Mês anterior">‹</button>
 
     <span class="calendar-title" id="calendarTitle"></span>
 
-    <button onclick="changeMonth(1)" aria-label="Próximo mês">›</button>
+    <button onclick="changeMonth(1)"
+      aria-label="Próximo mês">›</button>
   </div>
 
   <div class="calendar-grid" id="calendarGrid"></div>
@@ -342,6 +345,5 @@
 </div>
 
 <script src="script.js"></script>
-
 </body>
 </html>
